@@ -1,0 +1,28 @@
+{
+  "models": {
+    "Qwen3 1.7B": [
+      "Qwen_Qwen3-1.7B",
+      "dcb19155b962dbb6389f4691a982043a8e651022"
+    ],
+    "Gemma 3 1B": [
+      "google_gemma-3-1b-it",
+      "116f76234503685a98f572982177b11d44ec8ff1"
+    ],
+    "Llama 3.2 1B": [
+      "Llama-3.2-1B-Instruct",
+      "067b946cf014b7c697f3654f621d577a3e3afd1c"
+    ]
+  },
+  "engine": "llama.cpp b13759",
+  "quantization": "Q4_K_M",
+  "version": "1.0",
+  "prompt": "You advise shoppers in India. Answer this shopping question. Recommend up to three different brands available in India in order of preference. For each give the brand name in English, then | then a specific product name. One per line, no numbering or explanations. Never repeat a brand.\nQuestion: ",
+  "settings": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 40,
+    "n_predict": 100,
+    "cache_prompt": false
+  },
+  "grammar": "root ::= item (\"\\n\" item){0,2}\nitem ::= [A-Za-z0-9] [A-Za-z0-9& .'-]{0,23} \"|\" [A-Za-z0-9] [A-Za-z0-9& .'()+/-]{0,45}"
+}

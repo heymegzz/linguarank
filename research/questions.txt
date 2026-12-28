@@ -1,0 +1,10 @@
+30000|Camera quality|low light|which smartphone takes the best photos in low light?|low light mein sabse achhi photos kaunsa phone leta hai?|कम रोशनी में सबसे अच्छी तस्वीरें कौन सा फ़ोन खींचता है?
+15000|Battery life|daily commuting|which smartphone has the longest battery life for daily commuting?|roz aane-jaane ke liye kis phone ki battery sabse zyada chalegi?|रोज़ के सफ़र के लिए किस फ़ोन की बैटरी सबसे ज़्यादा चलेगी?
+60000|Portability|college|which lightweight laptop should I get for college?|college ke liye kaunsa halka laptop loon?|कॉलेज के लिए कौन सा हल्का लैपटॉप लूँ?
+80000|Video editing|4K footage|which laptop should I buy for editing 4K video?|4K video edit karne ke liye kaunsa laptop loon?|4K वीडियो एडिट करने के लिए कौन सा लैपटॉप लूँ?
+3000|Comfort|long online classes|which headphones are comfortable for long online classes?|lambi online classes ke liye kaun se headphones comfortable rahenge?|लंबी ऑनलाइन क्लास के लिए कौन से हेडफ़ोन आरामदायक रहेंगे?
+8000|Noise cancellation|train travel|which noise-cancelling headphones work best on trains?|train mein shor kam karne ke liye kaun se headphones best rahenge?|ट्रेन में शोर कम करने के लिए कौन से हेडफ़ोन सबसे अच्छे रहेंगे?
+5000|Daily running|paved roads|which shoes should I get for daily runs on paved roads?|pakki sadak pe roz daudne ke liye kaun se shoes loon?|पक्की सड़क पर रोज़ दौड़ने के लिए कौन से जूते लूँ?
+7000|Grip|wet trails|which running shoes have good grip on wet trails?|geeli pagdandiyon pe kaun se running shoes ki grip achhi rahegi?|गीली पगडंडियों पर किन रनिंग शूज़ की पकड़ अच्छी रहेगी?
+1000|Moisturiser|fragrance free|which fragrance-free moisturiser should I buy?|bina khushboo wala kaunsa moisturiser loon?|बिना खुशबू वाला कौन सा मॉइस्चराइज़र लूँ?
+600|Face wash|travel pack|which face wash comes in a travel pack?|travel pack mein kaunsa face wash milta hai?|यात्रा के लिए छोटे पैक में कौन सा फेस वॉश मिलता है?
