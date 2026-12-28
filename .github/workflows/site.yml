@@ -46,6 +46,7 @@ jobs:
           path: screens/
           retention-days: 1
       - run: cp screens/preview.png dist/
+      - run: cp research/aliases.json dist/data/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -58,3 +59,24 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: release
+  public:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install chromium
+      - name: Open anonymous production session
+        run: |
+          export BASE_URL=$(python -c 'import json;print(json.load(open("src/site.json"))["site"])')
+          python tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification
+          path: screens/
+          retention-days: 1

@@ -21,7 +21,7 @@ nav [aria-current]:after{content:'';position:absolute;bottom:-26px;left:0;right:
 .menu{display:none}
 main{padding:65px 0 85px;min-height:74vh}
 .home{padding-top:0;max-width:1080px}
-.hero{text-align:center;padding:63px 0 46px;position:relative}
+.hero{text-align:center;padding:54px 0 40px;position:relative}
 .hero:before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);background:radial-gradient(#c8cbd8 .8px,transparent .9px) center/18px 18px;mask-image:linear-gradient(90deg,#0009,transparent 32%,transparent 68%,#0009);z-index:-1}
 .tag,.panelFoot,.bars small,.row small,small{font:12px/1.5 var(--mono);color:var(--muted)}
 .tag{color:var(--blue);text-transform:uppercase;letter-spacing:1.35px;font-size:11px}
@@ -122,7 +122,7 @@ details{border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
   .flow{padding-inline:18px;column-gap:9%}
   .connector{width:32.93%}
   .flow:has(.lane:nth-child(2):last-child) .connector{width:19.78%}
-  .hero{padding:48px 0 40px}
+  .hero{padding:40px 0 31px}
   .query{font-size:13px}
   .node button{padding-inline:7px;column-gap:4px}
   .tools{padding:14px 18px}
@@ -175,7 +175,7 @@ details{border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
  .actions a{padding:0 9px;font-size:12px;height:42px}
  .panelFoot>span:last-child{display:none}
  .hero p{font-size:15px}
- .hero{padding:36px 0 30px}
+ .hero{padding:29px 0 24px}
  .hero .tag{font-size:10px}
  .logo{font-size:20px}
  .lane{gap:5px}
@@ -184,3 +184,24 @@ details{border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
 }
 @media(max-width:360px){.actions{flex-direction:column}.hero h1{font-size:46px}.language b{display:none}}
 
+.repeats{margin:32px 0;padding:24px;background:white;border-radius:12px;border:1px solid var(--rule)}
+.repeats .row{display:grid;grid-template-columns:64px repeat(3,minmax(0,1fr));gap:12px}
+.repeats .row a{overflow-wrap:anywhere}
+.repeats .common{color:var(--blue);font-weight:600}
+.repeats .filters .select:first-child{max-width:100%;min-width:0}
+.repeats .select select{max-width:100%}
+.repeats p:last-child{margin-bottom:0;font:12px var(--mono)}
+:where(.filters,.inline,.actions){min-width:0}
+:where(.hint,.tip):focus{z-index:3}
+@media(max-width:760px){
+  .hero h1{margin-top:11px;margin-bottom:11px}
+  .actions{margin-top:20px}
+  .repeats{padding:14px}
+  .repeats .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;font-size:12px}
+  .repeats .row small{grid-column:1/-1}
+  .node button{min-width:0}
+  .flow{padding-top:14px}
+  .query{overflow-wrap:anywhere}
+  .bars small{overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

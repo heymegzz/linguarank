@@ -16,9 +16,15 @@ with sync_playwright() as p:
     page.evaluate('document.fonts.ready')
     for w in [1440,1280,768,390,340]:
         page.set_viewport_size({'width':w,'height':940 if w>600 else 844})
-        page.screenshot(path=out/f'{w}.png')
+        page.screenshot(path=out/f'{w}.png',full_page=False)
+        if w==390:
+            page.screenshot(path=out/'mobile-full.png',full_page=True)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),w
     page.set_viewport_size({'width':1440,'height':960})
+    page.locator('.repeats select').last.select_option(index=2)
+    assert page.locator('.repeats .row').count()==3
+    page.locator('.repeats select').last.select_option(index=0)
+    page.evaluate('window.scrollTo(0,0)')
     page.locator('.hero').screenshot(path=out/'preview.png')
     page.get_by_role('button',name='Run 2',exact=True).click()
     page.locator('.node button').first.hover()
@@ -61,8 +67,17 @@ with sync_playwright() as p:
     page.locator('.actions a').last.click()
     page.locator('.inside').wait_for()
     page.goto(base+'#explorer?brand=missing-brand')
+    page.wait_for_function("document.querySelector('main').innerText.toLowerCase().includes('match')")
     page.locator('a[href="#explorer"]').last.wait_for()
     assert 'match' in page.locator('main').inner_text()
+    page.goto(base+'#overview')
+    page.locator('.hero').wait_for()
+    page.route('**/data/snapshot.json',lambda route:route.fulfill(status=200,body='invalid'))
+    page.reload()
+    page.locator('main button').first.wait_for()
+    page.unroute('**/data/snapshot.json')
+    page.locator('main button').first.click()
+    page.locator('.hero').wait_for()
     assert not errors,errors
     print("Real replay, focus, responsive sizing, navigation, filters, deep links, raw records, empty state and downloads passed.")
     browser.close()

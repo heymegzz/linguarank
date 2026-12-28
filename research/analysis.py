@@ -6,6 +6,7 @@ from intents import read,validate,languages
 from run import parse,config
 
 mean=statistics.mean
+from sensitivity import checks,disappearance
 from normalise import canonical,aliases,review
 def overlap(a,b):
     return len(set(a)&set(b))/len(set(a)|set(b))
@@ -24,8 +25,15 @@ def compare(a,b):
 def interval(values):
     if len(values)<5:
         return None
-    rng=random.Random(2026)
-    draws=sorted(sum(rng.choices(values,k=len(values)))/len(values) for _ in range(2000))
+    seed=2026
+    draws=[]
+    for _ in range(2000):
+        total=0
+        for i in range(len(values)):
+            seed=(1664525*seed+1013904223)%2**32
+            total+=values[seed*len(values)//2**32]
+        draws.append(total/len(values))
+    draws.sort()
     return [draws[50],draws[1949]]
 
 def visibility(rows,brand):
@@ -40,7 +48,12 @@ def export():
     attempts=[json.loads(line) for f in sorted(Path('records').glob('*.jsonl')) for line in f.read_text().splitlines()]
     runs=[]
     seen=set()
+    assert len(set(x['run_id'] for x in attempts))==len(attempts)
     for r in attempts:
+        assert r['language'] in languages and r['repetition'] in (1,2,3)
+        assert r['prompt_version']==config['version']
+        assert r['slot']==f"{r['model']}-{r['intent_id']}-{r['language']}-{r['repetition']}"
+        assert all(r['settings'][k]==v for k,v in config['settings'].items())
         assert r['query']==index[r['intent_id']][r['language']]
         assert r['model'] in config['models']
         if r['status']!='valid':
@@ -79,6 +92,10 @@ def export():
     metrics['brands']={b:{l:visibility([r['brands'] for r in runs if r['language']==l],b) for l in languages} for b in brands}
     metrics['attempts']=dict(Counter(r['status'] for r in attempts))
     metrics['valid']=len(runs)
+    metrics['sensitivity']=checks(runs,compare,interval)
+    metrics['disappearance']=disappearance(runs)
+    metrics['flagged']=sum(bool(r['flags']) for r in runs)
+    metrics['list_lengths']=dict(Counter(len(r['brands']) for r in runs))
     metrics['complete_blocks']=len(blocks)//3
     def save(name,data):
         Path('data/'+name+'.json').write_text(json.dumps(data,ensure_ascii=False,allow_nan=False))
