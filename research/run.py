@@ -2,6 +2,7 @@
 import argparse, concurrent.futures, datetime, hashlib, itertools, json, os, random, threading, time, uuid
 from pathlib import Path
 import httpx
+from normalise import review
 from intents import read, validate, languages
 
 config=json.loads(Path('research/config.json').read_text())
@@ -48,7 +49,8 @@ def reserve(path,limit):
         tmp.replace(path)
 
 def generate(client,task,out):
-    for attempt in range(4):
+    start_at=task.pop('prior_attempts',0)
+    for attempt in range(start_at,4):
         reserve(out.with_suffix('.quota'),int(os.getenv('DAILY_LIMIT','900')))
         seed=random.randrange(2**31)
         record=dict(**task,run_id=uuid.uuid4().hex,timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
@@ -67,6 +69,8 @@ def generate(client,task,out):
             record['status'],record['parsed']=parse(record['raw'])
             if d.get('stop_type')=='limit':
                 record['status']='truncated'
+            if record['status']=='valid':
+                record['status']=review(record['parsed'])
         except (httpx.HTTPError,ValueError,KeyError) as exc:
             record['error']=str(exc)[:240]
             if isinstance(exc,httpx.HTTPStatusError):
@@ -86,8 +90,9 @@ def schedule(rows,model,history):
     tasks=[]
     for row,lang,rep in itertools.product(rows,languages,range(1,4)):
         slot=f"{model}-{row['intent_id']}-{lang}-{rep}"
-        if slot not in done:
-            tasks.append(dict(slot=slot,model=model,intent_id=row['intent_id'],language=lang,repetition=rep,query=row[lang]))
+        prior=sum(r['slot']==slot for r in history)
+        if slot not in done and prior<4:
+            tasks.append(dict(prior_attempts=prior,slot=slot,model=model,intent_id=row['intent_id'],language=lang,repetition=rep,query=row[lang]))
     random.Random(712).shuffle(tasks)
     return tasks
 
@@ -111,10 +116,13 @@ if __name__=='__main__':
     for row in history:
         assert row['query']==next(r for r in rows if r['intent_id']==row['intent_id'])[row['language']]
         assert row['prompt_version']==config['version']
+    for old in history:
+        if old['status']=='valid':
+            old['status']=review(old['parsed'])
     tasks=schedule(rows,args.model,history)
     with httpx.Client(base_url='http://127.0.0.1:8080',timeout=90) as client, concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
         for i in range(0,len(tasks),9):
             list(pool.map(lambda task:generate(client,task,path),tasks[i:i+9]))
             print(i+9,'/',len(tasks),flush=True)
-            if i==0 and sum(json.loads(line)['status']=='valid' for line in path.read_text().splitlines())<2:
+            if i==0 and len(tasks)>=9 and sum(json.loads(line)['status']=='valid' for line in path.read_text().splitlines())<2:
                 raise RuntimeError('Pilot failed')

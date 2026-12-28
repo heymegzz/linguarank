@@ -4,7 +4,7 @@ on:
     inputs:
       size:
         type: choice
-        options: ['10','50']
+        options: ['10','50','resume']
         default: '10'
 permissions:
   contents: read
@@ -16,19 +16,21 @@ jobs:
       max-parallel: 8
       fail-fast: false
       matrix:
-        part: ${{ fromJSON(inputs.size == '10' && '[0]' || '[0,1,2,3,4]') }}
-        model: ${{ fromJSON(inputs.size == '10' && '["Qwen3 1.7B","Gemma 3 1B"]' || '["Qwen3 1.7B","Gemma 3 1B","Llama 3.2 1B"]') }}
+        part: ${{ fromJSON(inputs.size == 'resume' && '[0,1,2,3]' || inputs.size == '10' && '[0]' || '[0,1,2,3,4]') }}
+        model: ${{ fromJSON(inputs.size == 'resume' && '["Llama 3.2 1B"]' || inputs.size == '10' && '["Qwen3 1.7B","Gemma 3 1B"]' || '["Qwen3 1.7B","Gemma 3 1B","Llama 3.2 1B"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - if: inputs.size == '50'
+        run: mkdir -p records && mv records archived && mkdir records
       - run: pip install httpx==0.28.1
-      - run: bash scripts.sh "${{ matrix.model }}" "${{ inputs.size }}" "${{ matrix.part }}"
+      - run: bash scripts.sh "${{ matrix.model }}" "${{ inputs.size == 'resume' && '50' || inputs.size }}" "${{ matrix.part }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: records-${{ matrix.model }}-${{ matrix.part }}
-          path: records/*.jsonl
-          if-no-files-found: warn
+          path: records/${{ matrix.model == 'Llama 3.2 1B' && 'Llama' || matrix.model == 'Gemma 3 1B' && 'Gemma' || 'Qwen3' }}-${{ matrix.part }}.jsonl
+          if-no-files-found: error
           retention-days: 1
