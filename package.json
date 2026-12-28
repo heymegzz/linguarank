@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/noto-sans-devanagari": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "name": "linguarank",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && cp -R data dist/ && cp research/config.json dist/data/ && cp docs/dictionary.md dist/data/",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  }
+}
