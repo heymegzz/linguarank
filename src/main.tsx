@@ -56,8 +56,8 @@ function Flow({rows,langs=languages}:{rows:Run[],langs?:readonly Language[]}){
         <div className="query" lang={lang==='hindi'?'hi':'en'}>{r?.query||'No eligible result'}</div>
         <div className="ranks">{[0,1,2].map(k=>{
           const brand=r?.brands[k]
-          const target=next?.brands.indexOf(brand)??-1
-          const tint=color(brand)
+          const target=brand&&next?next.brands.indexOf(brand):-1
+          const tint=brand?color(brand):"transparent"
           return <React.Fragment key={k}><div className="node" style={{opacity:hover&&hover!==brand?.toLowerCase()?0.36:1}}>
             {brand?<button style={{'--color':tint} as React.CSSProperties} onClick={()=>location.hash='brand?brand='+encodeURIComponent(brand)}
              onFocus={()=>setHover(brand.toLowerCase())} onBlur={()=>setHover('')} onMouseEnter={()=>setHover(brand.toLowerCase())} onMouseLeave={()=>setHover('')}
