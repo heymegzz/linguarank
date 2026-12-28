@@ -49,6 +49,8 @@ def reserve(path,limit):
         tmp.replace(path)
 
 def generate(client,task,out):
+    if task['model'] not in config['models'] or not 5<=len(task['query'])<=350 or task['language'] not in languages:
+        raise ValueError('Unrecognised model, language or invalid input length')
     start_at=task.pop('prior_attempts',0)
     for attempt in range(start_at,10):
         reserve(out.with_suffix('.quota'),int(os.getenv('DAILY_LIMIT','900')))

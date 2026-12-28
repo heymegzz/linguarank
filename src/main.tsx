@@ -1,3 +1,4 @@
+import Live from './Live'
 import React,{useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowRight,ArrowUpRight,ChevronDown,Shuffle,FlaskConical,Menu,X,Download,Smartphone,Laptop,Headphones,Footprints,Droplets,Info,RotateCcw,Check,Link2,ChartNoAxesColumn,Layers,ChevronRight,Database} from 'lucide-react'
@@ -96,7 +97,7 @@ function Replay({rows=data.runs,simple=false,play=false}:{rows?:Run[],simple?:bo
   const Icon=[Smartphone,Laptop,Headphones,Footprints,Droplets][categories.indexOf(item.category)]||Layers
   return <section className="panel">
     <div className="tools">
-      <Select label="Purchase scenario" options={intents.map(i=>[i.intent_id,title(i)])} value={active} onChange={x=>{setId(x);setRep(0)}}><Icon size={18}/></Select>
+      <Select label="Purchase scenario" options={intents.map(i=>[i.intent_id,i.shopping_priority+' · ₹'+Number(i.budget).toLocaleString('en-IN')+' · '+i.category])} value={active} onChange={x=>{setId(x);setRep(0)}}><Icon size={18}/></Select>
       <div className="inline"><Select label="Recorded model" options={available} value={m} onChange={x=>{setModel(x);setRep(0)}}><Layers size={16}/></Select>
       {!simple&&<button className="icon" title="Next scenario" aria-label="Next scenario" onClick={()=>{setId(intents[(intents.indexOf(item)+1)%intents.length].intent_id);setRep(0)}}><Shuffle size={16}/></button>}</div>
     </div>
@@ -200,9 +201,15 @@ function Explorer({params,brandPage}:{params:URLSearchParams,brandPage:boolean})
   for(const b of labels)freq.set(b,(freq.get(b)||0)+1)
   const brands=Array.from(freq.keys()).sort((a,b)=>freq.get(b)!-freq.get(a)!)
   const brand=f.brand||brands[0]
-  const a=reverse?langs[1]:langs[0],b=reverse?langs[0]:langs[1]
+  const endpoints=f.pair?langs:[languages[0],languages[2]]
+  const a=reverse?endpoints[1]:endpoints[0],b=reverse?endpoints[0]:endpoints[1]
   const opts=(arr:string[],all:string):[string,string][]=>[['',all],...arr.map((x):[string,string]=>[x,x])]
   const included=rows.filter(r=>r.brands.includes(brand))
+  const intervalRows=unique(rows.map(r=>r.intent_id)).map(id=>{
+    const values=rows.filter(r=>r.intent_id===id)
+    return {id,excess:visibility(values.filter(r=>r.language===b),brand).visibility-visibility(values.filter(r=>r.language===a),brand).visibility}
+  })
+  const delta=summary(intervalRows as Block[],'excess')
   async function share(){
     try{await navigator.clipboard.writeText(location.href);setCopy('Copied')}catch{setCopy('Copy the address bar')}
     setTimeout(()=>setCopy(''),2500)
@@ -219,14 +226,14 @@ function Explorer({params,brandPage}:{params:URLSearchParams,brandPage:boolean})
     {!!f.brand&&<p>Showing every response in intent and model groups where {f.brand} appeared at least once in the selected languages. This selection favours higher visibility.</p>}
     {!rows.length?<p>No recorded responses match these filters. <a href="#explorer">Clear filters</a></p>:<>
     <p className="selection">{rows.length} eligible responses · {unique(rows.map(r=>r.intent_id)).length} intents · {ids.size*langs.length*3-rows.length} missing slots in represented groups · {blocks.length} complete pair comparisons</p>
-    {brandPage&&<section><h2>{brand}</h2><p>{included.length} mentions. Rates below use all {rows.length} eligible responses in this selection. Small samples can exaggerate differences.</p>
+    {brandPage&&<section><h2>{brand}</h2><p role="status">{included.length} mentions. Rates below use all {rows.length} eligible responses in this selection. Small samples can exaggerate differences.</p>
       <div className="scroll"><table><thead><tr><th>Segment</th><th>Mentions</th><th>Visibility</th><th>Rank 1</th><th>MRR<Tip text="Mean reciprocal rank. The first brand earns one, the second earns half, the third one third and an absent brand earns zero."/></th></tr></thead><tbody>
       {[...langs,...unique(rows.map(r=>r.model)),...unique(intents.filter(i=>rows.some(r=>r.intent_id===i.intent_id)).map(i=>i.category))].map(s=>{
         const group=rows.filter(r=>r.language===s||r.model===s||data.intents.find(i=>i.intent_id===r.intent_id)?.category===s)
         const v=visibility(group,brand)
-        return <tr key={s}><td>{cap(s)}</td><td>{v.mentions}/{group.length}</td><td>{pct(v.visibility)}</td><td>{pct(v.first)}</td><td>{v.mrr.toFixed(3)}</td></tr>
+        return <tr key={s}><td>{cap(s)}</td><td>{v.mentions}/{group.length}{group.length<30&&<small> · Small sample</small>}</td><td>{pct(v.visibility)}</td><td>{pct(v.first)}</td><td>{v.mrr.toFixed(3)}</td></tr>
       })}</tbody></table></div>
-      <p>{cap(b)} minus {cap(a)} visibility · {points(visibility(rows.filter(r=>r.language===b),brand).visibility-visibility(rows.filter(r=>r.language===a),brand).visibility)}</p>
+      <p>{cap(b)} minus {cap(a)} visibility · {points(delta.value)} · {delta.ci?'95% interval '+delta.ci.map(points).join(' to '):'Too few intents for an interval'}</p>
       <h3>Other brands in matched responses</h3><p>{brands.filter(x=>x!==brand).slice(0,8).map(x=>x+' ('+freq.get(x)+')').join(' · ')||'None'}</p>
       {included.slice(0,4).map(r=><Prompt key={r.run_id} r={r}/>)}
     </section>}
@@ -262,7 +269,7 @@ function Guide(){
     <p>Each of five categories contains ten distinct shopping situations. Each version keeps the country, rupee ceiling, intended use and priority fixed. English and conversational Hinglish use Latin script. Hindi uses Devanagari. Automated checks cover script, budget, country and unique wording. Human equivalence review is pending.</p>
     <p>{models.join(', ')} each received 450 initial requests before retries. Each intent has three independently seeded samples per language. A shuffled queue per shard reduces order effects. The English instruction and constrained Latin output are fixed across queries. We used Q4_K_M weights with llama.cpp, temperature 0.7, top-p 0.9, top-k 40, a 100-token cap and prompt caching off.</p>
     <h3>Generation template</h3><pre>{config.prompt}{'{localised query}'}</pre>
-    <p>The grammar allows one to three ranked lines. Format failures, refusals and repeated raw brands trigger up to nine retries for unresolved slots. Only the first passing response per slot is considered. The retry ceiling rose from four to ten total attempts for the final two missing slots. Recorded retries can select for more compliant answers. Aliases merge spelling variants. Review flags identify unresolved strings. Prices, availability, brand authenticity and product claims are unverified.</p>
+    <p>The grammar allows one to three ranked lines. Format failures, refusals and repeated raw brands trigger up to nine retries for unresolved slots. Only the first passing response per slot is considered. The retry ceiling rose from four to ten total attempts for the final two missing slots. The audit also excluded numeric placeholders and aliases duplicated within one answer. Recorded retries can select for more compliant answers. Aliases merge spelling variants. Review flags identify unresolved strings. Prices, availability, brand authenticity and product claims are unverified.</p>
     <h2>How we score recommendations</h2>
     <p>For a brand in N eligible responses, assign rank r = 1, 2 or 3, and ∞ when absent. Short lists count as submitted. Empty lists are excluded.</p>
     <ul><li>Visibility = Σ 1[r ≤ 3] / N. First-position share = Σ 1[r = 1] / N.</li><li>Mean reciprocal rank = Σ (1/r) / N. Second, absent and first gives (0.5 + 0 + 1) / 3 = 0.5.</li>
@@ -313,7 +320,7 @@ function App(){
     <button className="menu" aria-label="Navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
   </div></header>
   <main className={current==='overview'?'home':''}>
-    {current==='overview'?<Home/>:current==='playground'?<><div className="tag">Recorded playground</div><h1>Run an experiment</h1><p>Replay a recorded shopping scenario. Choose the model and switch runs to see how rankings vary. Each replay shows one sample per language.</p><Replay play/><div className="inline notice"><button disabled>Run live</button>Live inference is offline. Only saved questions are available.</div><Comparison blocks={data.blocks}/></>:current==='methodology'?<Guide/>:current==='dataset'?<Dataset/>:current==='about'?<article><h1>Built by {site.author}</h1><p>An independent research project exploring multilingual AI evaluation, consumer choices and generative search.</p><a className="link" href={site.portfolio}>Portfolio ↗</a> · <a href={site.github.split('/').slice(0,-1).join('/')}>GitHub ↗</a></article>:['explorer','brand'].includes(current)?<Explorer key={current} brandPage={current==='brand'} params={params}/>:<a href="#overview">Return to overview</a>}
+    {current==='overview'?<Home/>:current==='playground'?<><div className="tag">Recorded playground</div><h1>Run an experiment</h1><p>Replay a recorded shopping scenario. Choose the model and switch runs to see how rankings vary. Each replay shows one sample per language.</p><Replay play/><Live/><Comparison blocks={data.blocks}/></>:current==='methodology'?<Guide/>:current==='dataset'?<Dataset/>:current==='about'?<article><h1>Built by {site.author}</h1><p>An independent research project exploring multilingual AI evaluation, consumer choices and generative search.</p><a className="link" href={site.portfolio}>Portfolio ↗</a> · <a href={site.github.split('/').slice(0,-1).join('/')}>GitHub ↗</a></article>:['explorer','brand'].includes(current)?<Explorer key={current} brandPage={current==='brand'} params={params}/>:<a href="#overview">Return to overview</a>}
   </main>
   <footer><a href="#about">Built by {site.author}</a><a href="#brand">Brand explorer</a><a href={site.portfolio}>Portfolio ↗</a><a href={site.github}>GitHub ↗</a></footer></>
 }

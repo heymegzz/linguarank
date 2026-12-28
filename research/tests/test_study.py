@@ -63,6 +63,28 @@ def test_retry_and_validation(tmp_path,monkeypatch):
     monkeypatch.setattr('run.time.sleep',waits.append)
     answers=iter([httpx.Response(429,headers={'Retry-After':'4'}),httpx.Response(200,json={'content':'Brand: Sony | Product: Alpha'})])
     with httpx.Client(base_url='http://localhost',transport=httpx.MockTransport(lambda _:next(answers))) as client:
-        generate(client,schedule(read()[:1],'a',[])[0],tmp_path/'file.jsonl')
+        generate(client,schedule(read()[:1],'Qwen3 1.7B',[])[0],tmp_path/'file.jsonl')
     assert waits==[4]
     assert [json.loads(line)['status'] for line in (tmp_path/'file.jsonl').read_text().splitlines()]==['error','valid']
+
+def test_bad_input(tmp_path):
+    task=schedule(read()[:1],'unlisted',[])[0]
+    with pytest.raises(ValueError):
+        generate(None,task,tmp_path/'invalid.jsonl')
+    assert not list(tmp_path.iterdir())
+
+def test_no_missing_or_duplicate_slots():
+    from pathlib import Path
+    seen=set()
+    for p in Path('records').glob('*.jsonl'):
+        for line in p.read_text().splitlines():
+            row=json.loads(line)
+            if row['status']=='valid' and review(row['parsed'])=='valid':
+                assert row['slot'] not in seen
+                seen.add(row['slot'])
+    assert len(seen)==1350
+
+def test_empty_and_incomplete_groups():
+    from sensitivity import checks
+    assert all(v['estimate'] is None for v in checks([],compare,interval).values())
+

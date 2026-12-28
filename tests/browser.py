@@ -51,7 +51,9 @@ with sync_playwright() as p:
     page.locator('nav a').nth(2).click()
     page.locator('.inside details').first.locator('summary').click()
     assert page.locator('pre').first.is_visible()
-    assert page.locator('button:disabled').count()==1
+    page.locator('.live textarea').first.fill('Which camera phone under 25000?')
+    assert page.locator('.live textarea').count()==3
+    assert page.locator('.live button').last.is_disabled()
     page.locator('nav a').nth(3).click()
     page.locator('article pre').first.wait_for()
     page.locator('nav a').nth(4).click()
