@@ -50,7 +50,7 @@ def reserve(path,limit):
 
 def generate(client,task,out):
     start_at=task.pop('prior_attempts',0)
-    for attempt in range(start_at,4):
+    for attempt in range(start_at,10):
         reserve(out.with_suffix('.quota'),int(os.getenv('DAILY_LIMIT','900')))
         seed=random.randrange(2**31)
         record=dict(**task,run_id=uuid.uuid4().hex,timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
@@ -91,7 +91,7 @@ def schedule(rows,model,history):
     for row,lang,rep in itertools.product(rows,languages,range(1,4)):
         slot=f"{model}-{row['intent_id']}-{lang}-{rep}"
         prior=sum(r['slot']==slot for r in history)
-        if slot not in done and prior<4:
+        if slot not in done and prior<10:
             tasks.append(dict(prior_attempts=prior,slot=slot,model=model,intent_id=row['intent_id'],language=lang,repetition=rep,query=row[lang]))
     random.Random(712).shuffle(tasks)
     return tasks
