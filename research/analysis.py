@@ -1,13 +1,15 @@
 """All comparisons are computed inside a model × intent block."""
-import csv, json, itertools, random, statistics, re
+import csv, json, itertools, statistics, re
 from collections import defaultdict,Counter
 from pathlib import Path
 from intents import read,validate,languages
 from run import parse,config
 
-mean=statistics.mean
 from sensitivity import checks,disappearance
 from normalise import canonical,aliases,review
+
+mean=statistics.mean
+
 def overlap(a,b):
     return len(set(a)&set(b))/len(set(a)|set(b))
 

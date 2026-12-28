@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [[ "${RUNNER_ENVIRONMENT:-}" != github-hosted || "${RUNNER_OS:-}" != Linux ]]; then
+    echo 'Use the Measure workflow on standard hosted Linux runners for generation.'
+    exit 2
+fi
 model="$1"
 size="$2"
 tmp=$(mktemp -d)

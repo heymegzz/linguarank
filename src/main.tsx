@@ -205,6 +205,7 @@ function Explorer({params,brandPage}:{params:URLSearchParams,brandPage:boolean})
   const a=reverse?endpoints[1]:endpoints[0],b=reverse?endpoints[0]:endpoints[1]
   const opts=(arr:string[],all:string):[string,string][]=>[['',all],...arr.map((x):[string,string]=>[x,x])]
   const included=rows.filter(r=>r.brands.includes(brand))
+  const reference=subset(data.runs.filter(r=>intents.some(i=>i.intent_id===r.intent_id)),{...f,brand:''})
   const intervalRows=unique(rows.map(r=>r.intent_id)).map(id=>{
     const values=rows.filter(r=>r.intent_id===id)
     return {id,excess:visibility(values.filter(r=>r.language===b),brand).visibility-visibility(values.filter(r=>r.language===a),brand).visibility}
@@ -226,7 +227,8 @@ function Explorer({params,brandPage}:{params:URLSearchParams,brandPage:boolean})
     {!!f.brand&&<p>Showing every response in intent and model groups where {f.brand} appeared at least once in the selected languages. This selection favours higher visibility.</p>}
     {!rows.length?<p>No recorded responses match these filters. <a href="#explorer">Clear filters</a></p>:<>
     <p className="selection">{rows.length} eligible responses · {unique(rows.map(r=>r.intent_id)).length} intents · {ids.size*langs.length*3-rows.length} missing slots in represented groups · {blocks.length} complete pair comparisons</p>
-    {brandPage&&<section><h2>{brand}</h2><p role="status">{included.length} mentions. Rates below use all {rows.length} eligible responses in this selection. Small samples can exaggerate differences.</p>
+    {brandPage&&<section><h2>{brand}</h2>
+      <p>Across the full selection before applying the brand condition, {brand} appeared in {visibility(reference,brand).mentions} of {reference.length} responses ({pct(visibility(reference,brand).visibility)}). {unique(reference.map(r=>r.intent_id)).length<10?'Small sample. Treat differences as illustrative.':''}</p><p role="status">{included.length} mentions. Rates below use all {rows.length} eligible responses in this selection. Small samples can exaggerate differences.</p>
       <div className="scroll"><table><thead><tr><th>Segment</th><th>Mentions</th><th>Visibility</th><th>Rank 1</th><th>MRR<Tip text="Mean reciprocal rank. The first brand earns one, the second earns half, the third one third and an absent brand earns zero."/></th></tr></thead><tbody>
       {[...langs,...unique(rows.map(r=>r.model)),...unique(intents.filter(i=>rows.some(r=>r.intent_id===i.intent_id)).map(i=>i.category))].map(s=>{
         const group=rows.filter(r=>r.language===s||r.model===s||data.intents.find(i=>i.intent_id===r.intent_id)?.category===s)
@@ -269,7 +271,8 @@ function Guide(){
     <p>Each of five categories contains ten distinct shopping situations. Each version keeps the country, rupee ceiling, intended use and priority fixed. English and conversational Hinglish use Latin script. Hindi uses Devanagari. Automated checks cover script, budget, country and unique wording. Human equivalence review is pending.</p>
     <p>{models.join(', ')} each received 450 initial requests before retries. Each intent has three independently seeded samples per language. A shuffled queue per shard reduces order effects. The English instruction and constrained Latin output are fixed across queries. We used Q4_K_M weights with llama.cpp, temperature 0.7, top-p 0.9, top-k 40, a 100-token cap and prompt caching off.</p>
     <h3>Generation template</h3><pre>{config.prompt}{'{localised query}'}</pre>
-    <p>The grammar allows one to three ranked lines. Format failures, refusals and repeated raw brands trigger up to nine retries for unresolved slots. Only the first passing response per slot is considered. The retry ceiling rose from four to ten total attempts for the final two missing slots. The audit also excluded numeric placeholders and aliases duplicated within one answer. Recorded retries can select for more compliant answers. Aliases merge spelling variants. Review flags identify unresolved strings. Prices, availability, brand authenticity and product claims are unverified.</p>
+    <p>The grammar allows one to three ranked lines. Format failures, refusals and repeated raw brands trigger up to nine retries for unresolved slots. Only the first passing response per slot is considered. The retry ceiling rose from four to ten total attempts for the final two missing slots. The audit also excluded numeric placeholders and aliases duplicated within one answer. Audit rules also exclude placeholder labels and repeated canonical brands. Retrying selects for more compliant answers. Aliases merge spelling variants. Review flags identify unresolved strings. Prices, availability, brand authenticity and product claims are unverified.</p>
+    <p>Our two-family pilot yielded 180 parseable slots. We saw list numbering and product names in the brand fields, so we added labelled fields before starting the main collection. A subsequent audit excluded numeric and generic placeholders and repeated normalised labels. The retry log covers every recorded attempt.</p>
     <h2>How we score recommendations</h2>
     <p>For a brand in N eligible responses, assign rank r = 1, 2 or 3, and ∞ when absent. Short lists count as submitted. Empty lists are excluded.</p>
     <ul><li>Visibility = Σ 1[r ≤ 3] / N. First-position share = Σ 1[r = 1] / N.</li><li>Mean reciprocal rank = Σ (1/r) / N. Second, absent and first gives (0.5 + 0 + 1) / 3 = 0.5.</li>
