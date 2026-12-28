@@ -1,0 +1,10 @@
+# Data dictionary
+
+All text is UTF-8. CSV lists contain one row per intent or per eligible ranked item. Timestamps are UTC.
+- intents.csv contains intent_id, category, budget (exclusive rupee ceiling), currency (INR), constraints, shopping_priority, english, hinglish, hindi, translation_review_status and dataset_version. Pending indicates no human sign-off.
+- records/*.jsonl contains one request per line. slot identifies model, intent, language and repetition. Each run_id is unique to an attempt. query and prompt_version reconstruct the input with research/run.py. settings includes the sampled seed. latency_ms is wall time per call, usage records input and output tokens when available. parsed has the emitted brand, product and one-based rank. raw preserves the completion. status, error and retries track validation, exceptions and prior attempts. Pilot files use a different grammar and are excluded.
+- attempts.json adds post-generation audit statuses. Placeholder and alias duplicate rows remain in the log. A malformed line, refusal, missing field, truncation, duplicate or transport failure cannot occupy a valid slot.
+- recommendations.csv gives each eligible run's raw_brand, resolved brand, product, rank and review flag. A true flag indicates a name outside the curated mapping. Unknown names are retained literally and may include invented labels.
+- snapshot.json includes intents, eligible runs with flags and brands, matched language blocks and metrics. Fields a and b are language codes. Each block is one pair inside a complete nine-response intent and model group.
+- metrics.json contains estimates and 95% intent bootstrap intervals by model, category and language pair. within and cross measure Jaccard distance. excess is their paired difference, overlap is Jaccard similarity, similarity is normalised prefix agreement. Brand visibility, first share and reciprocal rank are fractions. Missing intervals are null.
+- config.json specifies model file prefixes, immutable revisions, engine, generation settings, grammar and common instruction. The repository also includes inference templates, alias keys and the original unconsolidated records.

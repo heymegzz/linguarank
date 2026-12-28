@@ -1,0 +1,60 @@
+name: Publish
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md','docs/*.png','CHECKLIST.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest research/tests
+      - run: python research/analysis.py
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: data/
+          retention-days: 1
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install chromium
+      - run: |
+          python -m http.server 4173 --directory dist &
+          python tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens
+          path: screens/
+          retention-days: 1
+      - run: cp screens/preview.png dist/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: verify
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: release
