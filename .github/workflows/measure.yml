@@ -13,8 +13,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     strategy:
+      max-parallel: 8
       fail-fast: false
       matrix:
+        part: ${{ fromJSON(inputs.size == '10' && '[0]' || '[0,1,2,3,4]') }}
         model: ${{ fromJSON(inputs.size == '10' && '["Qwen3 1.7B","Gemma 3 1B"]' || '["Qwen3 1.7B","Gemma 3 1B","Llama 3.2 1B"]') }}
     steps:
       - uses: actions/checkout@v4
@@ -22,10 +24,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install httpx==0.28.1
-      - run: bash scripts.sh "${{ matrix.model }}" "${{ inputs.size }}"
+      - run: bash scripts.sh "${{ matrix.model }}" "${{ inputs.size }}" "${{ matrix.part }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: records-${{ matrix.model }}
-          path: records/
+          name: records-${{ matrix.model }}-${{ matrix.part }}
+          path: records/*.jsonl
+          if-no-files-found: warn
           retention-days: 1

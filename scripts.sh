@@ -18,4 +18,4 @@ for i in {1..60}; do
   kill -0 "$pid"
   sleep 1
 done
-python3 research/run.py "$model" --size "$size"
+python3 research/run.py "$model" --size "$size" --part "${3:-0}"

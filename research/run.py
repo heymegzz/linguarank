@@ -23,7 +23,12 @@ def parse(raw):
         pair=list(map(str.strip,line.split('|')))
         if len(pair)!=2 or not all(pair):
             return 'malformed',items
-        brand,product=pair
+        if not pair[0].startswith('Brand: ') or not pair[1].startswith('Product: '):
+            return 'malformed',items
+        brand=pair[0][7:].strip()
+        product=pair[1][9:].strip()
+        if not brand or not product:
+            return 'missing',items
         if brand.lower() in ['none','sorry','unknown','n/a','no brand','cannot']:
             return 'refusal',items
         if brand.lower() in [x['brand'].lower() for x in items]:
@@ -91,11 +96,16 @@ if __name__=='__main__':
     parser.add_argument('model',choices=config['models'])
     parser.add_argument('--size',type=int,choices=[10,50],default=10)
     parser.add_argument('--workers',type=int,choices=range(1,5),default=3)
+    parser.add_argument('--part',type=int,choices=range(5),default=0)
     args=parser.parse_args()
     rows=read()[:args.size]
     validate(rows)
     assert len(rows)==args.size
-    path=Path('records')/(args.model.split()[0]+'.jsonl')
+    name=args.model.split()[0]
+    if args.size==50:
+        rows=rows[10*args.part:10*args.part+10]
+        name+='-'+str(args.part)
+    path=Path('records')/(name+'.jsonl')
     path.parent.mkdir(exist_ok=True)
     history=[json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
     for row in history:

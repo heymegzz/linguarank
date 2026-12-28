@@ -8,3 +8,43 @@
 7000|Grip|wet trails|which running shoes have good grip on wet trails?|geeli pagdandiyon pe kaun se running shoes ki grip achhi rahegi?|गीली पगडंडियों पर किन रनिंग शूज़ की पकड़ अच्छी रहेगी?
 1000|Moisturiser|fragrance free|which fragrance-free moisturiser should I buy?|bina khushboo wala kaunsa moisturiser loon?|बिना खुशबू वाला कौन सा मॉइस्चराइज़र लूँ?
 600|Face wash|travel pack|which face wash comes in a travel pack?|travel pack mein kaunsa face wash milta hai?|यात्रा के लिए छोटे पैक में कौन सा फेस वॉश मिलता है?
+25000|Gaming|stable frame rates|which phone keeps frame rates steady during gaming?|gaming ke time kaun se phone ka frame rate stable rehta hai?|गेम खेलते समय किस फ़ोन का फ़्रेम रेट स्थिर रहता है?
+20000|Storage|offline movies|which phone has the most storage for offline movies?|offline movies ke liye sabse zyada storage kis phone mein milega?|ऑफ़लाइन फ़िल्मों के लिए सबसे ज़्यादा स्टोरेज किस फ़ोन में मिलेगा?
+45000|Keyboard|writing essays|which laptop has a comfortable keyboard for writing essays?|essays likhne ke liye kis laptop ka keyboard comfortable hai?|निबंध लिखने के लिए किस लैपटॉप का कीबोर्ड आरामदायक है?
+70000|Battery life|remote work|which laptop lasts longest on battery for remote work?|remote work ke liye kis laptop ki battery sabse zyada chalegi?|दूर से काम करने के लिए किस लैपटॉप की बैटरी सबसे ज़्यादा चलेगी?
+2500|Microphone|office calls|which headset has a clear mic for office calls?|office calls ke liye kis headset ka mic clear hai?|दफ़्तर की कॉल के लिए किस हेडसेट का माइक साफ़ आवाज़ देता है?
+4000|Bass|wireless|which wireless headphones have strong bass?|damdaar bass wale kaun se wireless headphones loon?|दमदार बास वाले कौन से वायरलेस हेडफ़ोन लूँ?
+4000|Wide fit|road running|which wide-fit shoes should I buy for road running?|road running ke liye wide fit mein kaun se shoes loon?|सड़क पर दौड़ने के लिए चौड़ी फिटिंग वाले कौन से जूते लूँ?
+9000|Race day|half marathon|which shoes should I buy for a half marathon race?|half marathon ki race ke liye kaun se shoes loon?|हाफ़ मैराथन की दौड़ के लिए कौन से जूते लूँ?
+800|Sunscreen|matte finish|which sunscreen has a matte finish?|matte finish wali kaunsi sunscreen milegi?|मैट फ़िनिश वाली कौन सी सनस्क्रीन मिलेगी?
+500|Lip balm|untinted|which untinted lip balm should I buy?|bina tint wala kaunsa lip balm loon?|बिना रंग वाला कौन सा लिप बाम लूँ?
+35000|Screen brightness|outdoor use|which phone screen is easiest to read in direct sun?|tez dhoop mein kis phone ki screen sabse aasani se padh sakte hain?|तेज़ धूप में किस फ़ोन की स्क्रीन सबसे आसानी से पढ़ी जा सकती है?
+12000|Simplicity|first smartphone for parents|which smartphone is easy for my parents to use as their first smartphone?|parents ke pehle smartphone ke liye kaunsa phone chalana aasaan rahega?|माता-पिता के पहले स्मार्टफ़ोन के लिए कौन सा फ़ोन चलाना आसान रहेगा?
+90000|Gaming|high refresh display|which gaming laptop has a high refresh rate screen?|high refresh rate screen wala kaunsa gaming laptop milega?|तेज़ रिफ़्रेश रेट वाली स्क्रीन वाला कौन सा गेमिंग लैपटॉप मिलेगा?
+35000|Affordability|basic spreadsheets|which laptop should I buy for basic spreadsheet work?|basic spreadsheet kaam ke liye kaunsa laptop loon?|स्प्रेडशीट के साधारण काम के लिए कौन सा लैपटॉप लूँ?
+1500|Wired audio|desktop gaming|which wired headphones should I get for gaming on a desktop computer?|desktop pe gaming ke liye kaun se wired headphones loon?|डेस्कटॉप पर गेम खेलने के लिए तार वाले कौन से हेडफ़ोन लूँ?
+6000|Battery life|wireless over-ear|which over-ear wireless headphones have the longest battery life?|kaan ko poora cover karne wale wireless headphones mein kiski battery sabse zyada chalegi?|कान को पूरा ढकने वाले वायरलेस हेडफ़ोन में किसकी बैटरी सबसे ज़्यादा चलेगी?
+3000|Beginner training|treadmill|which shoes are good for a beginner running on a treadmill?|treadmill pe daudna shuru karne ke liye kaun se shoes achhe hain?|ट्रेडमिल पर दौड़ना शुरू करने के लिए कौन से जूते अच्छे हैं?
+6000|Ventilation|summer runs|which running shoes are breathable in summer?|garmi mein daudne ke liye kaun se shoes hawadaar hain?|गर्मी में दौड़ने के लिए कौन से जूते हवादार हैं?
+750|Body lotion|pump bottle|which body lotion comes in a pump bottle?|pump bottle mein kaunsa body lotion milta hai?|पंप वाली बोतल में कौन सा बॉडी लोशन मिलता है?
+1200|Cleansing balm|waterproof makeup removal|which cleansing balm should I get to remove waterproof makeup?|waterproof makeup hatane ke liye kaunsa cleansing balm loon?|वॉटरप्रूफ़ मेकअप हटाने के लिए कौन सा क्लेंज़िंग बाम लूँ?
+40000|Video stabilisation|walking videos|which phone records the steadiest videos while walking?|chalte hue sabse stable video kaunsa phone banata hai?|चलते हुए सबसे स्थिर वीडियो कौन सा फ़ोन बनाता है?
+22000|Charging speed|wired charging|which phone charges fastest with a cable?|cable se sabse jaldi kaunsa phone charge hota hai?|केबल से सबसे जल्दी कौन सा फ़ोन चार्ज होता है?
+65000|Programming|16 GB RAM|which laptop with 16 GB RAM should I buy for programming?|coding ke liye 16 GB RAM wala kaunsa laptop loon?|प्रोग्रामिंग के लिए 16 GB रैम वाला कौन सा लैपटॉप लूँ?
+55000|Touchscreen|handwritten notes|which touchscreen laptop should I buy for handwritten notes?|haath se notes likhne ke liye kaunsa touchscreen laptop loon?|हाथ से नोट्स लिखने के लिए कौन सा टचस्क्रीन लैपटॉप लूँ?
+10000|Sound detail|wired studio monitoring|which wired headphones give detailed sound for studio monitoring?|studio monitoring ke liye kaun se wired headphones mein sound detail achhi hai?|स्टूडियो मॉनिटरिंग के लिए किन तार वाले हेडफ़ोन में आवाज़ की बारीकियाँ साफ़ सुनाई देती हैं?
+4500|Portability|foldable for backpack|which foldable headphones fit easily into a backpack?|backpack mein aasani se fit hone wale kaun se foldable headphones loon?|बैग में आसानी से रखने के लिए कौन से मुड़ने वाले हेडफ़ोन लूँ?
+8000|Speed training|track intervals|which running shoes are good for interval training on a track?|track pe interval training ke liye kaun se running shoes achhe hain?|ट्रैक पर इंटरवल ट्रेनिंग के लिए कौन से रनिंग शूज़ अच्छे हैं?
+4500|Durability|gravel runs|which shoes last well when running on gravel?|bajri pe daudne ke liye kaun se shoes tikau hain?|बजरी पर दौड़ने के लिए कौन से जूते टिकाऊ हैं?
+900|Gel moisturiser|lightweight texture|which gel moisturiser feels light on the skin?|skin pe halka lagne wala kaunsa gel moisturiser loon?|त्वचा पर हल्का लगने वाला कौन सा जेल मॉइस्चराइज़र लूँ?
+400|Hand cream|pocket tube|which hand cream comes in a pocket-sized tube?|pocket size tube mein kaunsi hand cream milti hai?|जेब में रखने लायक ट्यूब में कौन सी हैंड क्रीम मिलती है?
+50000|Compact size|one-handed use|which compact phone works well with one hand?|ek haath se chalane ke liye kaunsa compact phone achha hai?|एक हाथ से चलाने के लिए कौन सा छोटा फ़ोन अच्छा है?
+18000|Audio|stereo speakers for films|which phone has good stereo speakers for watching movies?|movies dekhne ke liye kis phone mein achhe stereo speakers hain?|फ़िल्में देखने के लिए किस फ़ोन में अच्छे स्टीरियो स्पीकर हैं?
+75000|Colour accuracy|photo editing|which laptop screen shows accurate colours for editing photos?|photo editing ke liye kis laptop ki screen pe colours sahi dikhte hain?|फ़ोटो एडिट करने के लिए किस लैपटॉप की स्क्रीन पर रंग सही दिखते हैं?
+50000|Video meetings|built-in webcam|which laptop has a good built-in webcam for video meetings?|video meetings ke liye kis laptop ka built-in webcam achha hai?|वीडियो मीटिंग के लिए किस लैपटॉप का इनबिल्ट वेबकैम अच्छा है?
+5500|Device switching|phone and laptop|which headphones can stay connected to a phone and laptop simultaneously?|phone aur laptop dono se ek saath connected rehne wale kaun se headphones loon?|फ़ोन और लैपटॉप दोनों से एक साथ जुड़े रहने वाले कौन से हेडफ़ोन लूँ?
+3500|Low latency|wireless mobile gaming|which wireless headphones have low latency for mobile gaming?|mobile gaming ke liye kam delay wale kaun se wireless headphones loon?|मोबाइल गेम खेलने के लिए कम देरी वाले कौन से वायरलेस हेडफ़ोन लूँ?
+10000|Long runs|marathon training|which shoes should I get for long runs during marathon training?|marathon training ki lambi runs ke liye kaun se shoes loon?|मैराथन की तैयारी में लंबी दौड़ के लिए कौन से जूते लूँ?
+3500|Visibility|reflective details for night runs|which running shoes have reflective details for night runs?|raat ko daudne ke liye kin running shoes pe reflective strips ya design hain?|रात को दौड़ने के लिए किन जूतों पर रोशनी लौटाने वाली पट्टियाँ या डिज़ाइन हैं?
+700|Makeup removal|micellar water|which micellar water should I get to remove makeup?|makeup hatane ke liye kaunsa micellar water loon?|मेकअप हटाने के लिए कौन सा माइसेलर वॉटर लूँ?
+1500|Body wash|refill pouch|which body wash is sold in a refill pouch?|refill pouch mein kaunsa body wash milta hai?|रीफ़िल पाउच में कौन सा बॉडी वॉश मिलता है?

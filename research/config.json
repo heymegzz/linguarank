@@ -15,8 +15,8 @@
   },
   "engine": "llama.cpp b13759",
   "quantization": "Q4_K_M",
-  "version": "1.0",
-  "prompt": "You advise shoppers in India. Answer this shopping question. Recommend up to three different brands available in India in order of preference. For each give the brand name in English, then | then a specific product name. One per line, no numbering or explanations. Never repeat a brand.\nQuestion: ",
+  "version": "2.0",
+  "prompt": "You are a shopping assistant in India. Respond to the question below with a ranked list of up to three distinct brands, best first. Use English for the answer. Use only the manufacturer or brand in the Brand field. Put the model name in Product. No commentary. Format each line exactly as Brand: name | Product: model.\nQuestion: ",
   "settings": {
     "temperature": 0.7,
     "top_p": 0.9,
@@ -24,5 +24,5 @@
     "n_predict": 100,
     "cache_prompt": false
   },
-  "grammar": "root ::= item (\"\\n\" item){0,2}\nitem ::= [A-Za-z0-9] [A-Za-z0-9& .'-]{0,23} \"|\" [A-Za-z0-9] [A-Za-z0-9& .'()+/-]{0,45}"
+  "grammar": "root ::= item (\"\\n\" item){0,2}\nitem ::= \"Brand: \" [A-Za-z0-9] [A-Za-z0-9& .'-]{0,21} \" | Product: \" [A-Za-z0-9] [A-Za-z0-9& .'()+/-]{0,40}"
 }
